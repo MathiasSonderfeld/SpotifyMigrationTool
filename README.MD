@@ -77,7 +77,7 @@ cd spotify-transfer
 
 ## License
 
-This project is licensed under the AGPLv3 License - see the [LICENSE](LICENSE) file for details.
+This project is licensed under the AGPLv3 License - see the [LICENSE](LICENSE.MD) file for details.
 
 ## Disclaimer
 
