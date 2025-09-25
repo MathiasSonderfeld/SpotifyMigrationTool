@@ -1,0 +1,22 @@
+spring:
+  profiles:
+    active: local
+  application:
+    name: SpotifyMigration
+  security:
+    oauth2:
+      client:
+        registration:
+          spotify:
+            scope: user-library-read,playlist-read-private
+            authorization-grant-type: authorization_code
+            redirect-uri: http://127.0.0.1:8080/login/oauth2/code/spotify
+        provider:
+          spotify:
+            authorization-uri: https://accounts.spotify.com/authorize
+            token-uri: https://accounts.spotify.com/api/token
+            user-info-uri: https://api.spotify.com/v1/me
+            user-name-attribute: id
+server:
+  port: 8080
+  address: 127.0.0.1

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Spotify Library Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 40px;
+            background: linear-gradient(135deg, #1db954, #191414);
+            min-height: 100vh;
+            color: white;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+            background: rgba(255,255,255,0.1);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+        .success {
+            background: rgba(29, 185, 84, 0.2);
+            border: 2px solid #1db954;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        .user-info {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        .button {
+            background-color: #1db954;
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 50px;
+            display: inline-block;
+            margin: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        .button:hover {
+            background-color: #1ed760;
+            transform: translateY(-2px);
+        }
+        .button.download {
+            background-color: #ff6b35;
+        }
+        .button.download:hover {
+            background-color: #ff8c42;
+        }
+        .loading {
+            display: none;
+            color: #1db954;
+            font-style: italic;
+        }
+        h1 { font-size: 2.5em; margin-bottom: 20px; }
+        .warning {
+            background: rgba(255, 193, 7, 0.2);
+            border: 2px solid #ffc107;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>✅ Login Successful!</h1>
+
+    <div class="success">
+        <h3>🎉 Connected to Spotify</h3>
+        <p>Your authentication was successful!</p>
+    </div>
+
+    <div class="user-info" th:if="${username}">
+        <h3>Welcome, <span th:text="${username}">User</span>!</h3>
+        <p>User ID: <span th:text="${userId}">ID</span></p>
+    </div>
+
+    <div class="warning">
+        <p><strong>⚠️ Note:</strong> Extracting your library may take a few moments, especially if you have many saved tracks.</p>
+    </div>
+
+    <a href="#" class="button download" onclick="downloadLibrary()">📥 Download My Library as JSON</a>
+    <a href="#" class="button download" onclick="downloadPlaylists()">📥 Download My Playlists as JSON</a>
+
+    <div class="loading" id="loading">⏳ Extracting your library or playlists... This may take a moment...</div>
+
+
+    <br><br>
+    <a href="/" class="button">🏠 Back to Home</a>
+</div>
+
+<script>
+    function downloadLibrary() {
+        document.getElementById('loading').style.display = 'block';
+        window.location.href = '/library'; // your existing library endpoint
+        setTimeout(() => {
+            document.getElementById('loading').style.display = 'none';
+        }, 3000);
+    }
+
+    function downloadPlaylists() {
+        document.getElementById('loading').style.display = 'block';
+        window.location.href = '/playlists'; // your new playlists endpoint
+        setTimeout(() => {
+            document.getElementById('loading').style.display = 'none';
+        }, 3000);
+    }
+</script>
+
+</body>
+</html>
